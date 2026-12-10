@@ -1,0 +1,14 @@
+flowchart LR
+    C[Load generator / API client] --> I[Traefik Ingress]
+    I --> S[Kubernetes Service]
+    S --> P[Go service Pods, 2–5 replicas]
+    P --> Q[Per-Pod buffered channel]
+    Q --> W[Per-Pod worker goroutine]
+    W --> A[Per-Pod rolling window: 50 values]
+    P <--> R[(Redis cache, per-Pod key)]
+    P --> M[/metrics/]
+    M --> PR[Prometheus]
+    PR --> G[Grafana: 3 dashboards]
+    PR --> AM[Alertmanager]
+    MS[Metrics Server] --> H[HPA: CPU 70%, 2–5 replicas]
+    H --> P

@@ -1,0 +1,133 @@
+2026-12-09T12:53:55+00:00
+=== nodes ===
+NAME           STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+controlplane   Ready    control-plane   3d23h   v1.37.1   172.30.1.2    <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.2.1
+=== pods all namespaces ===
+NAMESPACE            NAME                                             READY   STATUS    RESTARTS       AGE     IP              NODE           NOMINATED NODE   READINESS GATES
+default              go-service-5bcc6dfdf-bt5ht                       1/1     Running   0              33m     192.168.0.143   controlplane   <none>           <none>
+default              go-service-5bcc6dfdf-srdp4                       1/1     Running   0              33m     192.168.0.94    controlplane   <none>           <none>
+default              redis-547548b655-gfrkv                           1/1     Running   0              33m     192.168.0.47    controlplane   <none>           <none>
+kube-system          cilium-dvb5n                                     1/1     Running   1 (126m ago)   3d23h   172.30.1.2      controlplane   <none>           <none>
+kube-system          cilium-envoy-v249k                               1/1     Running   1 (126m ago)   3d23h   172.30.1.2      controlplane   <none>           <none>
+kube-system          cilium-operator-95cb869cd-w787h                  1/1     Running   4 (126m ago)   3d23h   172.30.1.2      controlplane   <none>           <none>
+kube-system          coredns-854c976c6-9qnqp                          1/1     Running   1 (126m ago)   3d23h   192.168.0.232   controlplane   <none>           <none>
+kube-system          coredns-854c976c6-t9p8w                          1/1     Running   1 (126m ago)   3d23h   192.168.0.215   controlplane   <none>           <none>
+kube-system          etcd-controlplane                                1/1     Running   1 (126m ago)   3d23h   172.30.1.2      controlplane   <none>           <none>
+kube-system          kube-apiserver-controlplane                      1/1     Running   1 (126m ago)   3d23h   172.30.1.2      controlplane   <none>           <none>
+kube-system          kube-controller-manager-controlplane             1/1     Running   3 (126m ago)   3d23h   172.30.1.2      controlplane   <none>           <none>
+kube-system          kube-scheduler-controlplane                      1/1     Running   3 (126m ago)   3d23h   172.30.1.2      controlplane   <none>           <none>
+kube-system          metrics-server-76558b4bb9-n86vv                  1/1     Running   0              32m     192.168.0.4     controlplane   <none>           <none>
+local-path-storage   local-path-provisioner-5dc7cd49fd-k4tgv          1/1     Running   1 (126m ago)   3d23h   192.168.0.170   controlplane   <none>           <none>
+monitoring           grafana-b4cbc56db-lrgdw                          1/1     Running   0              27m     192.168.0.15    controlplane   <none>           <none>
+monitoring           prometheus-alertmanager-0                        2/2     Running   0              27m     192.168.0.134   controlplane   <none>           <none>
+monitoring           prometheus-kube-state-metrics-67df8f584c-fs6ls   1/1     Running   0              27m     192.168.0.28    controlplane   <none>           <none>
+monitoring           prometheus-server-667f788687-8zc2p               2/2     Running   0              27m     192.168.0.176   controlplane   <none>           <none>
+traefik              traefik-748d4d7447-f58dp                         1/1     Running   0              27m     192.168.0.204   controlplane   <none>           <none>
+=== deployments/services/hpa ===
+NAMESPACE            NAME                                            READY   UP-TO-DATE   AVAILABLE   AGE
+default              deployment.apps/go-service                      2/2     2            2           33m
+default              deployment.apps/redis                           1/1     1            1           33m
+kube-system          deployment.apps/cilium-operator                 1/1     1            1           3d23h
+kube-system          deployment.apps/coredns                         2/2     2            2           3d23h
+kube-system          deployment.apps/metrics-server                  1/1     1            1           32m
+local-path-storage   deployment.apps/local-path-provisioner          1/1     1            1           3d23h
+monitoring           deployment.apps/grafana                         1/1     1            1           27m
+monitoring           deployment.apps/prometheus-kube-state-metrics   1/1     1            1           27m
+monitoring           deployment.apps/prometheus-server               1/1     1            1           27m
+traefik              deployment.apps/traefik                         1/1     1            1           27m
+
+NAMESPACE     NAME                                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                      AGE
+default       service/go-service                         ClusterIP   10.105.218.57    <none>        8080/TCP                     33m
+default       service/kubernetes                         ClusterIP   10.96.0.1        <none>        443/TCP                      3d23h
+default       service/redis                              ClusterIP   10.106.210.107   <none>        6379/TCP                     33m
+kube-system   service/cilium-envoy                       ClusterIP   None             <none>        9964/TCP                     3d23h
+kube-system   service/kube-dns                           ClusterIP   10.96.0.10       <none>        53/UDP,53/TCP,9153/TCP       3d23h
+kube-system   service/metrics-server                     ClusterIP   10.105.7.9       <none>        443/TCP                      32m
+monitoring    service/grafana                            ClusterIP   10.109.153.210   <none>        80/TCP                       27m
+monitoring    service/prometheus-alertmanager            ClusterIP   10.106.174.93    <none>        9093/TCP                     27m
+monitoring    service/prometheus-alertmanager-headless   ClusterIP   None             <none>        9093/TCP                     27m
+monitoring    service/prometheus-kube-state-metrics      ClusterIP   10.103.248.217   <none>        8080/TCP                     27m
+monitoring    service/prometheus-server                  ClusterIP   10.99.130.212    <none>        80/TCP                       27m
+traefik       service/traefik                            NodePort    10.101.183.37    <none>        80:30155/TCP,443:30416/TCP   27m
+
+NAMESPACE   NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+default     horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          32m
+=== resource metrics ===
+NAME           CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+controlplane   193m         19%      2255Mi          59%         
+NAMESPACE            NAME                                             CPU(cores)   MEMORY(bytes)   
+default              go-service-5bcc6dfdf-bt5ht                       1m           11Mi            
+default              go-service-5bcc6dfdf-srdp4                       1m           4Mi             
+default              redis-547548b655-gfrkv                           5m           4Mi             
+kube-system          cilium-dvb5n                                     17m          196Mi           
+kube-system          cilium-envoy-v249k                               2m           19Mi            
+kube-system          cilium-operator-95cb869cd-w787h                  4m           46Mi            
+kube-system          coredns-854c976c6-9qnqp                          1m           13Mi            
+kube-system          coredns-854c976c6-t9p8w                          1m           20Mi            
+kube-system          etcd-controlplane                                16m          66Mi            
+kube-system          kube-apiserver-controlplane                      33m          416Mi           
+kube-system          kube-controller-manager-controlplane             10m          81Mi            
+kube-system          kube-scheduler-controlplane                      6m           33Mi            
+kube-system          metrics-server-76558b4bb9-n86vv                  2m           21Mi            
+local-path-storage   local-path-provisioner-5dc7cd49fd-k4tgv          1m           14Mi            
+monitoring           grafana-b4cbc56db-lrgdw                          8m           298Mi           
+monitoring           prometheus-alertmanager-0                        1m           18Mi            
+monitoring           prometheus-kube-state-metrics-67df8f584c-fs6ls   1m           17Mi            
+monitoring           prometheus-server-667f788687-8zc2p               4m           144Mi           
+traefik              traefik-748d4d7447-f58dp                         1m           25Mi            
+=== app logs ===
+[pod/go-service-5bcc6dfdf-bt5ht/go-service] 2026/12/09 12:20:25 Redis connected: redis.default.svc.cluster.local:6379
+[pod/go-service-5bcc6dfdf-bt5ht/go-service] 2026/12/09 12:20:25 Go streaming analytics service listening on :8080
+[pod/go-service-5bcc6dfdf-srdp4/go-service] 2026/12/09 12:20:25 Redis connected: redis.default.svc.cluster.local:6379
+[pod/go-service-5bcc6dfdf-srdp4/go-service] 2026/12/09 12:20:25 Go streaming analytics service listening on :8080
+=== redis logs ===
+1:M 09 Dec 2026 12:20:22.309 * <bf> 	{ cf-max-expansions   :        32 }
+1:M 09 Dec 2026 12:20:22.309 * <bf> ]
+1:M 09 Dec 2026 12:20:22.309 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+1:M 09 Dec 2026 12:20:22.313 * <search> Redis version found by RedisSearch : 8.2.13 - oss
+1:M 09 Dec 2026 12:20:22.313 * <search> RediSearch version 8.2.13 (Git=e9cf9bf)
+1:M 09 Dec 2026 12:20:22.313 * <search> Low level api version 1 initialized successfully
+1:M 09 Dec 2026 12:20:22.313 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD, 
+1:M 09 Dec 2026 12:20:22.313 * <search> Initialized thread pools!
+1:M 09 Dec 2026 12:20:22.313 * <search> Disabled workers threadpool of size 0
+1:M 09 Dec 2026 12:20:22.314 * <search> Subscribe to config changes
+1:M 09 Dec 2026 12:20:22.314 * <search> Enabled role change notification
+1:M 09 Dec 2026 12:20:22.314 # <search> Could not create command: _FT.DROP
+1:M 09 Dec 2026 12:20:22.314 * <search> Registered command _FT.DROP with flags: write
+1:M 09 Dec 2026 12:20:22.314 # <search> Could not create command: _FT.DROPINDEX
+1:M 09 Dec 2026 12:20:22.314 * <search> Registered command _FT.DROPINDEX with flags: write
+1:M 09 Dec 2026 12:20:22.314 # <search> Could not create command: _FT._DROPIFX
+1:M 09 Dec 2026 12:20:22.314 * <search> Registered command _FT._DROPIFX with flags: write
+1:M 09 Dec 2026 12:20:22.314 # <search> Could not create command: _FT._DROPINDEXIFX
+1:M 09 Dec 2026 12:20:22.314 * <search> Registered command _FT._DROPINDEXIFX with flags: write
+1:M 09 Dec 2026 12:20:22.314 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+1:M 09 Dec 2026 12:20:22.314 * <search> Register write commands
+1:M 09 Dec 2026 12:20:22.314 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> RedisTimeSeries version 80214, git_sha=a51a80c51c8c40601b87b5a5674da0cb12989d58
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> Redis version found by RedisTimeSeries : 8.2.13 - oss
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> Registering configuration options: [
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-compaction-policy   :              }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-num-threads         :            3 }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-retention-policy    :            0 }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-duplicate-policy    :        block }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-encoding            :   compressed }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+1:M 09 Dec 2026 12:20:22.315 * <timeseries> ]
+1:M 09 Dec 2026 12:20:22.316 * <timeseries> Detected redis oss
+1:M 09 Dec 2026 12:20:22.316 * <timeseries> Enabled diskless replication
+1:M 09 Dec 2026 12:20:22.316 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+1:M 09 Dec 2026 12:20:22.316 * <ReJSON> Created new data type 'ReJSON-RL'
+1:M 09 Dec 2026 12:20:22.364 * <ReJSON> version: 80209 git sha: unknown branch: unknown
+1:M 09 Dec 2026 12:20:22.365 * <ReJSON> Exported RedisJSON_V1 API
+1:M 09 Dec 2026 12:20:22.365 * <ReJSON> Exported RedisJSON_V2 API
+1:M 09 Dec 2026 12:20:22.365 * <ReJSON> Exported RedisJSON_V3 API
+1:M 09 Dec 2026 12:20:22.365 * <ReJSON> Exported RedisJSON_V4 API
+1:M 09 Dec 2026 12:20:22.365 * <ReJSON> Exported RedisJSON_V5 API
+1:M 09 Dec 2026 12:20:22.365 * <ReJSON> Enabled diskless replication
+1:M 09 Dec 2026 12:20:22.365 * <ReJSON> Initialized shared string cache, thread safe: true.
+1:M 09 Dec 2026 12:20:22.365 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+1:M 09 Dec 2026 12:20:22.365 * <search> Acquired RedisJSON_V5 API
+1:M 09 Dec 2026 12:20:22.365 * Server initialized
+1:M 09 Dec 2026 12:20:22.365 * Ready to accept connections tcp

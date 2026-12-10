@@ -1,0 +1,65 @@
+alertmanager:
+  enabled: true
+  persistentVolume:
+    enabled: false
+  resources:
+    requests:
+      cpu: 25m
+      memory: 48Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+
+kube-state-metrics:
+  enabled: true
+
+prometheus-node-exporter:
+  enabled: false
+
+prometheus-pushgateway:
+  enabled: false
+
+server:
+  persistentVolume:
+    enabled: false
+  retention: "6h"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 192Mi
+    limits:
+      cpu: 400m
+      memory: 384Mi
+  service:
+    type: ClusterIP
+
+serverFiles:
+  prometheus.yml:
+    rule_files:
+      - /etc/config/alerting_rules.yml
+    scrape_configs:
+      - job_name: go-service
+        kubernetes_sd_configs:
+          - role: pod
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_namespace]
+            action: keep
+            regex: default
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            action: keep
+            regex: go-service
+          - source_labels: [__meta_kubernetes_pod_container_port_name]
+            action: keep
+            regex: http
+  alerting_rules.yml:
+    groups:
+      - name: go-service-alerts
+        rules:
+          - alert: MoreThanFiveAnomaliesPerMinute
+            expr: sum(increase(anomalies_total[1m])) > 5
+            for: 1m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Обнаружено более пяти аномалий за минуту"
+              description: "Суммарное число аномалий за последнюю минуту превысило 5."

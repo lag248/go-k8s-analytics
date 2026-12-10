@@ -1,0 +1,19 @@
+# Local build artifacts
+/bin/
+/dist/
+*.out
+*.test
+coverage.out
+
+# Locust results and local environment
+.venv/
+results/*.csv
+results/*.html
+.env
+.DS_Store
+
+# Local-only credentials
+results/grafana-admin-password.txt
+
+__pycache__/
+*.py[cod]
